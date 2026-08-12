@@ -107,7 +107,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
 <div class="topbar">
   <div class="tb-name">
     Sistema de Seguimiento · Estrategia Integral para la Reducción del Homicidio
-    <span>Captura de datos territorial y operativa</span>
+    <span>Captura de datos territorial y operativa · Barranquilla</span>
   </div>
   <div class="tb-badge">Formulario 4 de 8</div>
 </div>
@@ -118,7 +118,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
   <div class="hero-inner">
     <div class="doc-badge">Capítulo 7 · Diseño de Formularios Digitales</div>
     <h1>Mediaciones y <em>Conflictos</em></h1>
-    <p>Registra mediaciones comunitarias, interruptores de violencia y procesos de resolución pacífica de conflictos.</p>
+    <p>Registra mediaciones comunitarias, interruptores de violencia y procesos de resolución pacífica de conflictos en el territorio de Barranquilla.</p>
   </div>
 </div>
 
@@ -127,32 +127,42 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
   <div class="sec-header">
     <div class="sec-num">Uso: mediadores comunitarios · interruptores de violencia · comisarías de familia</div>
     <div class="sec-title">Registro de Mediaciones y Conflictos</div>
-    <div class="sec-lead">Todos los campos marcados con <span style="color:var(--accent)">*</span> son obligatorios. Alimenta la tabla <b>FACT_ACTIVIDADES</b> (tipo = MEDIACIÓN).</div>
+    <!-- Mensaje eliminado: ya no aparece "Todos los campos marcados con *..." -->
   </div>
 
-  <div class="note-box">El campo <b>Fecha de seguimiento</b> solo se activa si la mediación requiere seguimiento posterior. Este comportamiento condicional es una regla de negocio transversal (RN-07).</div>
+  <!-- Nota eliminada: ya no aparece "El campo Fecha de seguimiento..." -->
 
   <div class="card">
     <span class="ct ct-b">Formulario de Mediaciones y Conflictos</span>
     <form id="frm" novalidate>
       <div class="fgrid">
 
+        <!-- Fecha -->
         <div class="field" id="f-fecha">
           <label>Fecha<span class="req">*</span></label>
           <input type="date" required>
           <span class="error-msg">Este campo es obligatorio.</span>
         </div>
-        <div class="field" id="f-terr">
-          <label>Territorio<span class="req">*</span></label>
-          <select required>
-            <option value="">Seleccione territorio...</option>
-            <option>Comuna 1 · UPZ Norte · Barrio A</option>
-            <option>Comuna 2 · UPZ Centro · Barrio B</option>
-            <option>Comuna 3 · UPZ Sur · Barrio C</option>
+
+        <!-- Localidad -->
+        <div class="field" id="f-localidad">
+          <label>Localidad<span class="req">*</span></label>
+          <select id="localidadSelect" required>
+            <option value="">Seleccione localidad...</option>
           </select>
-          <span class="error-msg">Este campo es obligatorio.</span>
+          <span class="error-msg">Debe seleccionar una localidad.</span>
         </div>
 
+        <!-- Territorio (barrio/corregimiento/vereda/zona) -->
+        <div class="field" id="f-territorio">
+          <label>Territorio (barrio, corregimiento, vereda, zona)<span class="req">*</span></label>
+          <select id="territorioSelect" required>
+            <option value="">Primero seleccione una localidad</option>
+          </select>
+          <span class="error-msg">Debe seleccionar un territorio.</span>
+        </div>
+
+        <!-- Tipo de conflicto -->
         <div class="field" id="f-tipo">
           <label>Tipo de conflicto<span class="req">*</span></label>
           <select required>
@@ -162,12 +172,15 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
           </select>
           <span class="error-msg">Este campo es obligatorio.</span>
         </div>
+
+        <!-- Partes involucradas -->
         <div class="field" id="f-partes">
           <label>Partes involucradas (número)<span class="req">*</span></label>
           <input type="number" min="2" placeholder="Mínimo 2" required>
           <span class="error-msg">Debe haber al menos 2 partes involucradas.</span>
         </div>
 
+        <!-- Armas -->
         <div class="field full" id="f-armas">
           <label>¿Involucra armas?<span class="req">*</span></label>
           <div class="toggle-row" data-toggle="armas">
@@ -177,6 +190,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
           <span class="error-msg">Seleccione una opción.</span>
         </div>
 
+        <!-- Nivel de riesgo -->
         <div class="field full" id="f-riesgo">
           <label>Nivel de riesgo inicial<span class="req">*</span></label>
           <div class="risk-row" data-scale="riesgo">
@@ -188,6 +202,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
           <span class="error-msg">Seleccione un nivel de riesgo.</span>
         </div>
 
+        <!-- Método de intervención -->
         <div class="field" id="f-metodo">
           <label>Método de intervención<span class="req">*</span></label>
           <select required>
@@ -197,6 +212,8 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
           </select>
           <span class="error-msg">Este campo es obligatorio.</span>
         </div>
+
+        <!-- Resultado -->
         <div class="field" id="f-resultado">
           <label>Resultado<span class="req">*</span></label>
           <select required>
@@ -207,6 +224,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
           <span class="error-msg">Este campo es obligatorio.</span>
         </div>
 
+        <!-- ¿Requiere seguimiento? -->
         <div class="field full" id="f-seg">
           <label>¿Requiere seguimiento?<span class="req">*</span></label>
           <div class="toggle-row" data-toggle="seg">
@@ -216,6 +234,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
           <span class="error-msg">Seleccione una opción.</span>
         </div>
 
+        <!-- Fecha de seguimiento (condicional) -->
         <div class="field full cond" id="f-fseg">
           <label>Fecha de seguimiento<span class="req">*</span></label>
           <input type="date">
@@ -223,6 +242,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
           <span class="error-msg">Debe indicar una fecha de seguimiento.</span>
         </div>
 
+        <!-- Observaciones -->
         <div class="field full">
           <label>Observaciones</label>
           <textarea maxlength="500" placeholder="Opcional"></textarea>
@@ -250,78 +270,212 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
 </div>
 
 <script>
-document.querySelectorAll('.toggle-row').forEach(row=>{
-  row.addEventListener('click',e=>{
-    const opt=e.target.closest('.toggle-opt');
-    if(!opt) return;
-    row.querySelectorAll('.toggle-opt').forEach(o=>o.classList.remove('sel-yes','sel-no'));
-    opt.classList.add(opt.dataset.v==='Sí'?'sel-yes':'sel-no');
-    row.dataset.value=opt.dataset.v;
+// ------------------------------------------------------------
+// DATOS TERRITORIALES OFICIALES DE BARRANQUILLA
+// Fuente: Alcaldía Distrital de Barranquilla (27/07/2024)
+// ------------------------------------------------------------
+const territoriosPorLocalidad = {
+  "Suroccidente": [
+    "Alfonso López", "Bernardo Hoyos", "Buena Esperanza", "California",
+    "Caribe Verde", "Carlos Meisel", "Ciudad Modesto", "Ciudadela de la Salud",
+    "Ciudadela de Paz", "Colina Campestre", "Cordialidad", "Corregimiento de Juan Mina",
+    "Cuchilla de Villate", "El Bosque", "El Carmén", "El Eden",
+    "El Pueblo", "El Romance", "El Rubí", "El Silencio",
+    "El Valle", "Evaristo Sourdis", "Gerlein y Villate", "Kalamary",
+    "La Ceiba", "La Esmeralda", "La Florida", "La Gloria",
+    "La Libertad", "La Manga", "La Paz", "La Pradera",
+    "Las Colinas", "Las Estrellas", "Las Malvinas", "Las Terrazas",
+    "Lipaya", "Loma Fresca", "Los Andes", "Los Angeles I",
+    "Los Angeles II", "Los Angeles III", "Los Olivos I", "Los Olivos II",
+    "Los Pinos", "Los Rosales", "Lucero", "Me Quejo",
+    "Mercedes Sur", "Nueva Colombia", "Nueva Granada", "Olaya",
+    "Pinar del Rio", "Por Fin", "Pumarejo", "San Felipe",
+    "San Isidro", "San Pedro Alejandrino", "San Pedro Sector I", "Santo Domigo",
+    "Siete de Agosto", "Villa del Rosario", "Villa Flor", "Villas de la Cordialidad",
+    "Villas de San Pablo"
+  ],
+  "Metropolitana": [
+    "Buenos Aires", "Carrizal", "Cevillar", "Ciudadela 20 de Julio",
+    "El Santuario", "Kennedy", "La Sierra", "La Sierrita",
+    "Las Americas", "Las Cayenas", "Las Gardenias", "Las Granjas",
+    "Los Continentes", "Los Girasoles", "San Luis", "Santa María",
+    "Santo Domingo de Guzman", "Sevilla Real", "Siete de Abril", "Sinaí",
+    "Veinte de Julio", "Villa San Carlos", "Villa San Pedro", "Villa Sevilla",
+    "Villa Valery"
+  ],
+  "Suroriente": [
+    "Atlántico", "Bellarena", "Boyaca", "Chiquinquira",
+    "El Campito", "El Limón", "El Milagro", "El Parque Sector Barranquilla",
+    "José Antonio Galán", "La Arboraya", "La Chinita", "La Luz",
+    "La Magdalena", "La Unión", "La Victoria", "Las Dunas",
+    "Las Nieves", "Las Palmas", "Las Palmeras", "Los Laureles",
+    "Los Trupillos", "Moderno", "Montes", "Pasadena",
+    "Primero de Mayo El Ferry", "Rebolo", "San Jose", "San Nicolás",
+    "San Roque", "Santa Helena", "Simón Bolívar", "Tayrona",
+    "Universal I", "Universal II", "Villa Blanca", "Villa del Carmén"
+  ],
+  "Norte-Centro Histórico": [
+    "Abajo", "Alameda del Rio", "Altos del Prado", "America",
+    "Barlovento", "Bellavista", "Bethania", "Bostón",
+    "Campo Alegre", "Centro", "Ciudad Jardín", "Colombia",
+    "El Castillo", "El Golf", "El Porvenir", "El Prado",
+    "El Recreo", "El Rosario", "El Tabor", "Granadillo",
+    "La Campiña", "La Concepción", "La Cumbre", "La Loma",
+    "Las Delicias", "Las Mercedes", "Las Nubes (vereda)", "Los Alpes",
+    "Los Jobos", "Los Nogales", "Miramar", "Modelo",
+    "Montecristo", "Nuevo Horizonte", "Paraiso", "San Francisco",
+    "Santa Ana", "Villa Country", "Villanueva", "Zona Franca",
+    "Zona Industrial"
+  ],
+  "Riomar": [
+    "Altamira", "Altos de Riomar", "Altos del Limón", "Andalucia",
+    "Corregimiento Eduardo Santos La Playa", "El Limoncito", "El Poblado",
+    "La Floresta", "Las Flores", "Las Tres Ave Maria", "Riomar",
+    "San Salvador", "San Vicente", "Santa Mónica", "Siape",
+    "Solaire Norte", "Villa Campestre", "Villa Carolina", "Villa del Este",
+    "Villa Santos"
+  ]
+};
+
+// ------------------------------------------------------------
+// POBLAR SELECT DE LOCALIDADES
+// ------------------------------------------------------------
+const localidadSelect = document.getElementById('localidadSelect');
+const territorioSelect = document.getElementById('territorioSelect');
+
+// Llenar localidades
+Object.keys(territoriosPorLocalidad).forEach(loc => {
+  const opt = document.createElement('option');
+  opt.value = loc;
+  opt.textContent = loc;
+  localidadSelect.appendChild(opt);
+});
+
+// Evento cambio de localidad
+localidadSelect.addEventListener('change', function() {
+  const localidad = this.value;
+  // Limpiar territorio
+  territorioSelect.innerHTML = '<option value="">Primero seleccione una localidad</option>';
+  if (localidad && territoriosPorLocalidad[localidad]) {
+    const lista = territoriosPorLocalidad[localidad];
+    lista.forEach(nombre => {
+      const opt = document.createElement('option');
+      opt.value = nombre;
+      opt.textContent = nombre;
+      territorioSelect.appendChild(opt);
+    });
+  }
+  // Quitar error si lo hubiera
+  this.closest('.field').classList.remove('err');
+  territorioSelect.closest('.field').classList.remove('err');
+});
+
+// ------------------------------------------------------------
+// VALIDACIÓN Y COMPORTAMIENTO DE TOGGLES Y RIESGO (igual que antes)
+// ------------------------------------------------------------
+document.querySelectorAll('.toggle-row').forEach(row => {
+  row.addEventListener('click', e => {
+    const opt = e.target.closest('.toggle-opt');
+    if (!opt) return;
+    row.querySelectorAll('.toggle-opt').forEach(o => o.classList.remove('sel-yes','sel-no'));
+    opt.classList.add(opt.dataset.v === 'Sí' ? 'sel-yes' : 'sel-no');
+    row.dataset.value = opt.dataset.v;
     row.closest('.field').classList.remove('err');
 
-    if(row.dataset.toggle==='seg'){
-      const condField=document.getElementById('f-fseg');
-      const condInput=condField.querySelector('input');
-      if(opt.dataset.v==='Sí'){
+    if (row.dataset.toggle === 'seg') {
+      const condField = document.getElementById('f-fseg');
+      const condInput = condField.querySelector('input');
+      if (opt.dataset.v === 'Sí') {
         condField.classList.add('show');
-        condInput.required=true;
+        condInput.required = true;
       } else {
         condField.classList.remove('show');
-        condInput.required=false;
-        condInput.value='';
+        condInput.required = false;
+        condInput.value = '';
         condField.classList.remove('err');
       }
     }
   });
 });
 
-document.querySelectorAll('.risk-row').forEach(row=>{
-  row.addEventListener('click',e=>{
-    const opt=e.target.closest('.risk-opt');
-    if(!opt) return;
-    row.querySelectorAll('.risk-opt').forEach(o=>o.classList.remove('sel'));
+document.querySelectorAll('.risk-row').forEach(row => {
+  row.addEventListener('click', e => {
+    const opt = e.target.closest('.risk-opt');
+    if (!opt) return;
+    row.querySelectorAll('.risk-opt').forEach(o => o.classList.remove('sel'));
     opt.classList.add('sel');
-    row.dataset.value=opt.dataset.v;
+    row.dataset.value = opt.dataset.v;
     row.closest('.field').classList.remove('err');
   });
 });
 
-const form=document.getElementById('frm');
-form.addEventListener('submit',function(e){
+// ------------------------------------------------------------
+// ENVÍO DEL FORMULARIO
+// ------------------------------------------------------------
+const form = document.getElementById('frm');
+form.addEventListener('submit', function(e) {
   e.preventDefault();
-  let valid=true;
-  form.querySelectorAll('[required]').forEach(inp=>{
-    const field=inp.closest('.field');
-    if(!inp.value){field.classList.add('err');valid=false;} else {field.classList.remove('err');}
-  });
-  document.querySelectorAll('.toggle-row').forEach(row=>{
-    const field=row.closest('.field');
-    if(!row.dataset.value){field.classList.add('err');valid=false;} else {field.classList.remove('err');}
-  });
-  document.querySelectorAll('.risk-row').forEach(row=>{
-    const field=row.closest('.field');
-    if(!row.dataset.value){field.classList.add('err');valid=false;} else {field.classList.remove('err');}
+  let valid = true;
+
+  // Validar campos required
+  form.querySelectorAll('[required]').forEach(inp => {
+    const field = inp.closest('.field');
+    if (!inp.value) {
+      field.classList.add('err');
+      valid = false;
+    } else {
+      field.classList.remove('err');
+    }
   });
 
-  if(!valid){
-    document.querySelector('.field.err').scrollIntoView({behavior:'smooth',block:'center'});
+  // Validar toggles
+  document.querySelectorAll('.toggle-row').forEach(row => {
+    const field = row.closest('.field');
+    if (!row.dataset.value) {
+      field.classList.add('err');
+      valid = false;
+    } else {
+      field.classList.remove('err');
+    }
+  });
+
+  // Validar riesgo
+  document.querySelectorAll('.risk-row').forEach(row => {
+    const field = row.closest('.field');
+    if (!row.dataset.value) {
+      field.classList.add('err');
+      valid = false;
+    } else {
+      field.classList.remove('err');
+    }
+  });
+
+  if (!valid) {
+    document.querySelector('.field.err')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
+
   document.getElementById('ok').classList.add('show');
-  document.getElementById('ok').scrollIntoView({behavior:'smooth',block:'center'});
-  form.style.opacity='.45';
-  form.style.pointerEvents='none';
+  document.getElementById('ok').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  form.style.opacity = '.45';
+  form.style.pointerEvents = 'none';
 });
 
-document.getElementById('btn-reset').addEventListener('click',function(){
-  document.querySelectorAll('.toggle-opt.sel-yes,.toggle-opt.sel-no').forEach(o=>o.classList.remove('sel-yes','sel-no'));
-  document.querySelectorAll('.risk-opt.sel').forEach(o=>o.classList.remove('sel'));
-  document.querySelectorAll('.toggle-row,.risk-row').forEach(r=>delete r.dataset.value);
-  document.querySelectorAll('.field.err').forEach(f=>f.classList.remove('err'));
+// ------------------------------------------------------------
+// RESET
+// ------------------------------------------------------------
+document.getElementById('btn-reset').addEventListener('click', function() {
+  document.querySelectorAll('.toggle-opt.sel-yes,.toggle-opt.sel-no').forEach(o => o.classList.remove('sel-yes','sel-no'));
+  document.querySelectorAll('.risk-opt.sel').forEach(o => o.classList.remove('sel'));
+  document.querySelectorAll('.toggle-row,.risk-row').forEach(r => delete r.dataset.value);
+  document.querySelectorAll('.field.err').forEach(f => f.classList.remove('err'));
   document.getElementById('f-fseg').classList.remove('show');
   document.getElementById('ok').classList.remove('show');
-  form.style.opacity='1';
-  form.style.pointerEvents='auto';
+  form.style.opacity = '1';
+  form.style.pointerEvents = 'auto';
+  // Resetear selects
+  localidadSelect.value = '';
+  territorioSelect.innerHTML = '<option value="">Primero seleccione una localidad</option>';
 });
 </script>
 </body>
