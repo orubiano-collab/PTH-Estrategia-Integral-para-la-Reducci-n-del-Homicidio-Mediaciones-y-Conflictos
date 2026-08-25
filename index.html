@@ -140,7 +140,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
         <!-- Fecha -->
         <div class="field" id="f-fecha">
           <label>Fecha<span class="req">*</span></label>
-          <input type="date" required>
+          <input type="date" id="fecha" required>
           <span class="error-msg">Este campo es obligatorio.</span>
         </div>
 
@@ -165,7 +165,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
         <!-- Tipo de conflicto -->
         <div class="field" id="f-tipo">
           <label>Tipo de conflicto<span class="req">*</span></label>
-          <select required>
+          <select id="tipo_conflicto" required>
             <option value="">Seleccione...</option>
             <option>Vecinal</option><option>Pandillas</option><option>Familiar</option>
             <option>Frontera invisible</option><option>Comercial</option><option>Otro</option>
@@ -176,7 +176,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
         <!-- Partes involucradas -->
         <div class="field" id="f-partes">
           <label>Partes involucradas (número)<span class="req">*</span></label>
-          <input type="number" min="2" placeholder="Mínimo 2" required>
+          <input type="number" id="partes_involucradas" min="2" placeholder="Mínimo 2" required>
           <span class="error-msg">Debe haber al menos 2 partes involucradas.</span>
         </div>
 
@@ -205,7 +205,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
         <!-- Método de intervención -->
         <div class="field" id="f-metodo">
           <label>Método de intervención<span class="req">*</span></label>
-          <select required>
+          <select id="metodo_intervencion" required>
             <option value="">Seleccione...</option>
             <option>Mediación directa</option><option>Círculo de paz</option>
             <option>Derivación a Comisaría</option><option>Otro</option>
@@ -216,7 +216,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
         <!-- Resultado -->
         <div class="field" id="f-resultado">
           <label>Resultado<span class="req">*</span></label>
-          <select required>
+          <select id="resultado" required>
             <option value="">Seleccione...</option>
             <option>Acuerdo logrado</option><option>Acuerdo parcial</option>
             <option>Sin acuerdo</option><option>Derivado</option>
@@ -237,7 +237,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
         <!-- Fecha de seguimiento (condicional) -->
         <div class="field full cond" id="f-fseg">
           <label>Fecha de seguimiento<span class="req">*</span></label>
-          <input type="date">
+          <input type="date" id="fecha_seguimiento">
           <span class="hint">Visible solo si "¿Requiere seguimiento?" = Sí</span>
           <span class="error-msg">Debe indicar una fecha de seguimiento.</span>
         </div>
@@ -245,7 +245,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
         <!-- Observaciones -->
         <div class="field full">
           <label>Observaciones</label>
-          <textarea maxlength="500" placeholder="Opcional"></textarea>
+          <textarea id="observaciones" maxlength="500" placeholder="Opcional"></textarea>
         </div>
       </div>
 
@@ -410,6 +410,76 @@ document.querySelectorAll('.risk-row').forEach(row => {
 });
 
 // ------------------------------------------------------------
+// CONEXIÓN A GOOGLE SHEETS
+// ------------------------------------------------------------
+const API_URL_HOM = "https://script.google.com/macros/s/AKfycbyrIuQUGIOGDSSylMLN4C8KsGWDWy7JxGomakNEjpWjAipw4mIhprShi6ZDsw3ZTJm6/exec";
+const TIPO_FORMULARIO = "Mediaciones y Conflictos";
+
+function enviarAGoogleSheetsHom(datos) {
+  return new Promise((resolve, reject) => {
+    let iframe = document.getElementById('hom-hidden-iframe');
+    if (!iframe) {
+      iframe = document.createElement('iframe');
+      iframe.name = 'hom-hidden-iframe';
+      iframe.id = 'hom-hidden-iframe';
+      iframe.style.display = 'none';
+      document.body.appendChild(iframe);
+    }
+    let hform = document.getElementById('hom-hidden-form');
+    if (hform) hform.remove();
+    hform = document.createElement('form');
+    hform.id = 'hom-hidden-form';
+    hform.method = 'POST';
+    hform.action = API_URL_HOM;
+    hform.target = 'hom-hidden-iframe';
+    hform.style.display = 'none';
+    datos.tipo_formulario = TIPO_FORMULARIO;
+    Object.keys(datos).forEach(key => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = datos[key] != null ? datos[key] : '';
+      hform.appendChild(input);
+    });
+    document.body.appendChild(hform);
+    let resuelto = false;
+    const onMessage = (event) => {
+      if (event.data && (event.data.status === 'ok' || event.data.status === 'error')) {
+        resuelto = true;
+        window.removeEventListener('message', onMessage);
+        if (event.data.status === 'ok') resolve(event.data);
+        else reject(event.data);
+      }
+    };
+    window.addEventListener('message', onMessage);
+    hform.submit();
+    setTimeout(() => {
+      if (!resuelto) { window.removeEventListener('message', onMessage); resolve({status:'ok', aviso:'timeout'}); }
+    }, 4000);
+  });
+}
+
+function recopilarDatosForm() {
+  const toggleArmas = document.querySelector('[data-toggle="armas"]').dataset.value || '';
+  const toggleSeg = document.querySelector('[data-toggle="seg"]').dataset.value || '';
+  const riesgo = document.querySelector('[data-scale="riesgo"]').dataset.value || '';
+  return {
+    fecha: document.getElementById('fecha').value,
+    localidad: localidadSelect.value,
+    territorio: territorioSelect.value,
+    tipo_conflicto: document.getElementById('tipo_conflicto').value,
+    partes_involucradas: document.getElementById('partes_involucradas').value,
+    involucra_armas: toggleArmas,
+    nivel_riesgo: riesgo,
+    metodo_intervencion: document.getElementById('metodo_intervencion').value,
+    resultado: document.getElementById('resultado').value,
+    requiere_seguimiento: toggleSeg,
+    fecha_seguimiento: document.getElementById('fecha_seguimiento').value,
+    observaciones: document.getElementById('observaciones').value
+  };
+}
+
+// ------------------------------------------------------------
 // ENVÍO DEL FORMULARIO
 // ------------------------------------------------------------
 const form = document.getElementById('frm');
@@ -455,10 +525,27 @@ form.addEventListener('submit', function(e) {
     return;
   }
 
-  document.getElementById('ok').classList.add('show');
-  document.getElementById('ok').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  form.style.opacity = '.45';
-  form.style.pointerEvents = 'none';
+  if (!API_URL_HOM || API_URL_HOM.indexOf('PEGAR_AQUI') !== -1) {
+    alert('⚠️ Falta configurar la URL del Apps Script (API_URL_HOM) en el código de este formulario.');
+    return;
+  }
+
+  const btnSubmit = form.querySelector('.btn-submit');
+  const textoOriginal = btnSubmit.textContent;
+  btnSubmit.disabled = true;
+  btnSubmit.textContent = '⏳ Guardando...';
+
+  enviarAGoogleSheetsHom(recopilarDatosForm()).then(() => {
+    document.getElementById('ok').classList.add('show');
+    document.getElementById('ok').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    form.style.opacity = '.45';
+    form.style.pointerEvents = 'none';
+  }).catch(() => {
+    alert('⚠️ Ocurrió un problema al guardar. Verifique su conexión e intente nuevamente.');
+  }).finally(() => {
+    btnSubmit.disabled = false;
+    btnSubmit.textContent = textoOriginal;
+  });
 });
 
 // ------------------------------------------------------------
